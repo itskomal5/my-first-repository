@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 30px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .student {
+            background: white;
+            width: 250px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .student:hover {
+            transform: translateY(-5px);
+        }
+        .avatar {
+            width: 70px;
+            height: 70px;
+            background-color: #6c5ce7;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px auto;
+        }
+        .student h3 {
+            margin: 10px 0 5px 0;
+            color: #222;
+        }
+        .student p {
+            margin: 4px 0;
+            color: #555;
+            font-size: 14px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 12px;
+            background-color: #6c5ce7;
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        a:hover {
+            background-color: #4834d4;
+        }
+    </style>
+</head>
+<body>
+    <h1>Students List</h1>
+
+    <div class="container">
+    {% for student in students %}
+    <div class="student">
+        <div class="avatar">{{ student.name|first }}</div>
+        <h3>{{ student.name }}</h3>
+        <p><b>Roll Number:</b> {{ student.roll_no }}</p>
+        <p><b>Course:</b> {{ student.course }}</p>
+        <a href="{% url 'student_detail' student.id %}">View Details</a>
+    </div>
+    {% endfor %}
+    </div>
+</body>
+</html>

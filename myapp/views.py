@@ -99,3 +99,21 @@ def registration(request):
     return render(request, "registration.html", context)
 def about(request):
     return render(request, "about.html")
+STUDENTS_LIST = [
+    {"id": 1, "name": "Komal Zahra", "roll_no": "BSAI-4191", "course": "BS Artificial Intelligence", "semester": "4th", "age": 20, "gender": "Female", "section": "B", "email": "komal@example.com", "phone": "0300-1234567", "city": "Gilgit", "blood_group": "O+", "hobbies": "Coding, Reading", "bio": "I am a BSAI student interested in Python and Django."},
+    {"id": 2, "name": "Ejaz Hussain", "roll_no": "BSCS-12345", "course": "BS Software Enginering", "semester": "3rd", "age": 20, "gender": "male", "section": "A", "email": "Ejaz@example.com", "phone": "0301-1234567", "city": "Skardu", "blood_group": "O+", "hobbies": "Designing, Photography", "bio": "I am interested in web development."},
+    {"id": 3, "name": "sakina", "roll_no": "BSCS-102", "course": "BS Computer Science", "semester": "6th", "age": 21, "gender": "Female", "section": "A", "email": "sakina@example.com", "phone": "0302-1234567", "city": "Gilgit", "blood_group": "B+", "hobbies": "Football, Gaming", "bio": "I love programming and problem solving."},
+    {"id": 4, "name": "Iraj Fatima", "roll_no": "BSIT-201", "course": "BS Software Engineering", "semester": "4th", "age": 22, "gender": "Female", "section": "B", "email": "Iraj@example.com", "phone": "0303-1234567", "city": "Gilgit", "blood_group": "A+", "hobbies": "Reading, Painting", "bio": "I am interested in UI/UX design."},
+    {"id": 5, "name": "muhadissah", "roll_no": "BSSE-301", "course": "BS Information Technology Software Engineering", "semester": "6th", "age": 21, "gender": "Female", "section": "A",("name"):("Muhadissah"), ("roll_no"):("BSSE-301"), ("course"):("BS Information Technonlogy"), ("semester"):("6th"), ("age"):(21), ("gender"):("Female"), ("section"):("A"), ("email"):("muhadissah@example.com"), ("phone"):("0304-1234567"), ("city"):("Gilgit"), ("blood_group"):("AB+"), ("hobbies"):("Cricket, Music"), ("bio"):("I want to become a software engineer.")},
+]
+
+def students_list(request):
+    return render(request, "students.html", {"students": STUDENTS_LIST})
+
+def student_detail(request, id):
+    student = None
+    for s in STUDENTS_LIST:
+        if s["id"] == id:
+            student = s
+            break
+    return render(request, "student_detail.html", {"student": student})

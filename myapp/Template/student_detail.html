@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Details</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .card { border: 1px solid #ccc; padding: 20px; border-radius: 8px; max-width: 500px; }
+    </style>
+</head>
+<body>
+    <a href="{% url 'students' %}">Back to Students</a>
+
+    <div class="card">
+        <h2>{{ student.name }}</h2>
+        <p><b>Roll Number:</b> {{ student.roll_no }}</p>
+        <p><b>Course:</b> {{ student.course }}</p>
+        <p><b>Semester:</b> {{ student.semester }}</p>
+        <p><b>Age:</b> {{ student.age }}</p>
+        <p><b>Gender:</b> {{ student.gender }}</p>
+        <p><b>Section:</b> {{ student.section }}</p>
+        <p><b>Email:</b> {{ student.email }}</p>
+        <p><b>Phone:</b> {{ student.phone }}</p>
+        <p><b>City:</b> {{ student.city }}</p>
+        <p><b>Blood Group:</b> {{ student.blood_group }}</p>
+        <p><b>Hobbies:</b> {{ student.hobbies }}</p>
+        <p><b>Bio:</b> {{ student.bio }}</p>
+    </div>
+</body>
+</html>
