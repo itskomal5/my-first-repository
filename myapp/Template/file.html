@@ -1,0 +1,111 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Profile</title>
+<link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+{% include 'navbar.html' %}
+<h1>Student Profile Page Design Example</h1>
+<p class="sub">A responsive student profile page design.</p>
+
+<div class="container">
+  <div class="card left">
+<img class="image" src="{% static 'images/Komal.jpg' %}" alt="Student Photo">
+<h3>{{ students.name }}</h3>
+    <div class="info">
+      <b>Student ID:</b> {{ students.student_id }}<br>
+      <b>Class:</b> {{ students.class }}<br>
+      <b>Section:</b> {{ students.section }}
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="card">
+      <h4>▣ General Information</h4>
+      <table>
+        <tr><td>Roll</td><td>:</td><td>{{ students.roll }}</td></tr>
+        <tr><td>Academic Year</td><td>:</td><td>{{ students.year }}</td></tr>
+        <tr><td>Gender</td><td>:</td><td>{{ students.gender }}</td></tr>
+        <tr><td>Religion</td><td>:</td><td>{{ students.religion }}</td></tr>
+        <tr><td>Blood</td><td>:</td><td>{{ students.blood }}</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h4>▣ Other Information</h4>
+      <p>STUDENT OF ARTIFICIAL INTELLIGENCE</p>
+    </div>
+  </div>
+</div>
+<div style="width:80%; margin:20px auto; background:white; padding:25px; border-radius:15px; font-family:Arial;">
+    <p>I am BSAI student at Karakoram International University</p>
+
+    <h3>Favourite Programming Languages</h3>
+    <ul>
+        {% for lang in languages %}
+            <li>{{ lang }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Qualification</h3>
+    <table border="1" style="width:100%; border-collapse:collapse;">
+        <tr>
+            <th style="padding:10px;">Education</th>
+            <th style="padding:10px;">Percentage</th>
+            <th style="padding:10px;">Passing Year</th>
+        </tr>
+        {% for row in qualification %}
+        <tr>
+            <td style="padding:10px;">{{ row.0 }}</td>
+            <td style="padding:10px;">{{ row.1 }}</td>
+            <td style="padding:10px;">{{ row.2 }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+<!-- Student Marks -->
+<div class="info-card">
+    <h3>▣ Student Marks</h3>
+
+    <div class="table-wrapper">
+        <table class="students-table">
+            <tr>
+                <th>Name</th>
+                <th>Total Marks</th>
+                <th>Percentage</th>
+                <th>Grade</th>
+            </tr>
+
+            {% for student in results %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.total }} / {{ student.total_max }}</td>
+                <td>{{ student.percentage }}%</td>
+                <td>
+                    {% if student.percentage >= 90 %}
+                        A+
+                    {% elif student.percentage >= 80 %}
+                        A+
+                    {% elif student.percentage >= 70 %}
+                        A
+                    {% elif student.percentage >= 60 %}
+                        B
+                    {% elif student.percentage >= 50 %}
+                        C
+                    {% else %}
+                        D
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% include 'footer.html' %}
+</body>
+</html>

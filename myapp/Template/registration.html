@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <link rel="stylesheet" href="{% static 'contact.css' %}">
+    <link rel="stylesheet" href="{% static 'navbar.css' %}">
+</head>
+<body>
+    {% include 'navbar.html' %}
+
+    <div class="contact-card">
+        <h2>Student Registration</h2>
+
+        {% if success %}
+            <p class="success">{{ name }}, aapki registration ho gayi.</p>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" value="Komal Zahra" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="std_id">Student ID</label>
+            <input type="text" id="std_id" name="std_id" placeholder="BSSE-12345" required>
+
+            <label for="program">Class</label>
+            <select id="program" name="program" required>
+                <option value="">Select class</option>
+                <option value="BSSE">BSSE</option>
+                <option value="BSCS">BSCS</option>
+            </select>
+
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female" selected>Female</option>
+            </select>
+
+            <button type="submit">Register</button>
+        </form>
+    </div>
+    {% include 'footer.html' %}
+</body>
+</html>
